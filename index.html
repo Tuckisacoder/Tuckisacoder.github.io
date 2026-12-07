@@ -271,6 +271,12 @@ textarea {
       <label><input type="radio" name="answer" value="type"> Typing</label>
     </fieldset>
 
+    <fieldset class="seg">
+      <legend class="label">Train my speeches as</legend>
+      <label><input type="radio" name="split" value="monologue"> Whole monologues</label>
+      <label><input type="radio" name="split" value="sentence"> Sentences</label>
+    </fieldset>
+
     <div class="row">
       <p id="setupMsg" class="msg" role="status"></p>
     </div>
@@ -931,7 +937,7 @@ const lvlOfPts = p => Math.min(TOP, Math.floor(p / STEPS));
 const saveProgress = () => store.set(PROG_KEY, progress);
 
 const state = {
-  mode: 'text', blocks: [], roles: [], style: 'ladder', answerMode: 'type',
+  mode: 'text', blocks: [], roles: [], style: 'ladder', answerMode: 'type', split: 'monologue',
   chunks: [], wordList: [],
   cur: null, tokens: [], mask: new Set(), hiddenOrder: [], opts: {}, picks: {},
   phase: 'attempt', helped: false, lvl: 0, bank: [], gaps: {}, active: null, scored: false, missed: new Set(), result: null, ratio: 0,
@@ -941,7 +947,7 @@ const state = {
 const levelOf = c => state.style === 'ladder' ? lvlOfPts(prog(c.id).pts) : state.style;
 const fixed = () => state.style !== 'ladder';
 const isChoice = cfg => cfg.mode === 'blank' && !!cfg.choice && state.answerMode === 'choice';
-const unitName = () => state.mode === 'script' ? 'Monologue' : 'Passage';
+const unitName = () => state.mode === 'script' ? (state.split === 'sentence' ? 'Sentence' : 'Monologue') : 'Passage';
 
 /* ---------- parsing ---------- */
 
@@ -971,10 +977,46 @@ function speakersOf(blocks) {
 }
 
 // Practice chunks. In script mode each of my monologues is one chunk, with the speech before it as the cue.
+// Splits a speech into sentences, keeping each sentence's physical verse lines so per-line hiding still works.
+function sentencesOf(lines) {
+  const out = [];
+  let cur = null;
+  lines.forEach((line, li) => {
+    line.split(/\s+/).filter(Boolean).forEach(w => {
+      if (!cur) cur = [];
+      let grp = cur.find(g => g.li === li);
+      if (!grp) { grp = { li, words: [] }; cur.push(grp); }
+      grp.words.push(w);
+      if (/[.!?]["'\u201d\u2019)\]]*$/.test(w)) { out.push(cur); cur = null; }
+    });
+  });
+  if (cur) out.push(cur);
+  return out.map(groups => ({ lines: groups.map(g => g.words.join(' ')) }));
+}
+
 function buildChunks() {
   if (state.mode === 'script') {
     if (!state.roles.length) return [];
     const out = [];
+    if (state.split === 'sentence') {
+      // Each sentence is one passage. The cue is the sentence before it: the previous sentence of the same speech,
+      // or the last sentence of the speech before mine.
+      let prevText = null, prevSpeaker = null;
+      state.blocks.forEach(b => {
+        if (b.kind !== 'speech') return;
+        const sents = sentencesOf(b.lines);
+        sents.forEach((s, i) => {
+          const text = s.lines.join(' ');
+          if (state.roles.includes(b.speaker)) {
+            const cue = i > 0 ? sents[i - 1].lines.join(' ') : prevText;
+            const cueSpeaker = i > 0 ? b.speaker : prevSpeaker;
+            out.push({ id: hash('s:' + text), text, lines: s.lines, cue, cueSpeaker });
+          }
+        });
+        if (sents.length) { prevText = sents[sents.length - 1].lines.join(' '); prevSpeaker = b.speaker; }
+      });
+      return out;
+    }
     let last = null;
     state.blocks.forEach(b => {
       if (b.kind !== 'speech') return;
@@ -1105,7 +1147,7 @@ function grade(target, typed) {
 /* ---------- setup ---------- */
 
 function saveSetup() {
-  store.set(SAVE_KEY, { source: $('source').value, roles: state.roles, style: state.style, answer: state.answerMode });
+  store.set(SAVE_KEY, { source: $('source').value, roles: state.roles, style: state.style, answer: state.answerMode, split: state.split });
 }
 
 function refreshSetup() {
@@ -1129,7 +1171,7 @@ function refreshSetup() {
   else if (state.mode === 'script') {
     const lines = chunks.reduce((n, c) => n + c.lines.length, 0);
     const moves = runItems.filter(i => i.kind === 'move').length;
-    msg = `${chunks.length} monologues, ${lines} lines. The scene run has ${runItems.length - moves} speeches and ${moves} movements.`;
+    msg = `${chunks.length} ${state.split === 'sentence' ? 'sentences' : 'monologues'}, ${lines} lines. The scene run has ${runItems.length - moves} speeches and ${moves} movements.`;
   } else msg = chunks.length ? `${chunks.length} passages ready.` : 'Nothing to train. Check the text.';
   $('setupMsg').textContent = msg;
   $('begin').disabled = !chunks.length;
@@ -1149,6 +1191,10 @@ document.querySelectorAll('input[name="style"]').forEach(r => r.addEventListener
   const v = document.querySelector('input[name="style"]:checked').value;
   state.style = v === 'ladder' ? 'ladder' : Number(v);
   saveSetup();
+}));
+document.querySelectorAll('input[name="split"]').forEach(r => r.addEventListener('change', () => {
+  state.split = document.querySelector('input[name="split"]:checked').value;
+  refreshSetup();
 }));
 document.querySelectorAll('input[name="answer"]').forEach(r => r.addEventListener('change', () => {
   state.answerMode = document.querySelector('input[name="answer"]:checked').value;
@@ -1727,7 +1773,7 @@ function showSummary() {
     `<div class="stat-track"><div class="stat-fill" style="width:${(n / max) * 100}%"></div></div></div>`;
   $('stats').innerHTML = LEVELS.map((L, i) => row(`Level ${i + 1}: ${L.name}`, counts[i])).join('') +
     row('Learned', learned, 'learned');
-  $('sumLead').textContent = `${learned} of ${total} ${state.mode === 'script' ? 'monologues' : 'passages'} learned.`;
+  $('sumLead').textContent = `${learned} of ${total} ${state.mode === 'script' ? (state.split === 'sentence' ? 'sentences' : 'monologues') : 'passages'} learned.`;
   $('continue').hidden = !(pickNext() || loopComplete());
   $('review').hidden = learned === 0 || fixed();
   $('jumpBlock').hidden = fixed();
@@ -1754,11 +1800,13 @@ $('review').addEventListener('click', () => {
 /* ---------- init ---------- */
 
 (function init() {
-  const saved = store.get(SAVE_KEY, { source: '', roles: [], style: 'ladder', answer: 'choice' });
+  const saved = store.get(SAVE_KEY, { source: '', roles: [], style: 'ladder', answer: 'choice', split: 'monologue' });
   $('source').value = (saved.source && saved.source.trim() !== OLD_SAMPLE.trim()) ? saved.source : SAMPLE;
   state.roles = Array.isArray(saved.roles) ? saved.roles : [];
   state.style = saved.style === undefined || saved.style === 'ladder' ? 'ladder' : Number(saved.style);
   state.answerMode = saved.answer === 'type' ? 'type' : 'choice';
+  state.split = saved.split === 'sentence' ? 'sentence' : 'monologue';
+  document.querySelectorAll('input[name="split"]').forEach(r => { r.checked = r.value === state.split; });
   document.querySelectorAll('input[name="style"]').forEach(r => {
     r.checked = state.style === 'ladder' ? r.value === 'ladder' : r.value === String(state.style);
   });

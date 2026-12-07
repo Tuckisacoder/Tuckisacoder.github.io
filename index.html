@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!doctype html>
 <html lang="en">
 <head>
@@ -1246,7 +1247,9 @@ function startAttempt(c) {
     const items = state.hiddenOrder.map(k => state.tokens[k].core);
     const have = new Set(items.map(norm));
     const extra = cfg.perLine === 'all' ? [] : shuffle(state.wordList.filter(w => !have.has(norm(w)))).slice(0, 2);
-    state.bank = shuffle([...items, ...extra].map((t, i) => ({ id: i, text: t })));
+    // Word bank is shown in alphabetical order; ids are assigned after sorting so each button keeps its own id.
+    const sorted = [...items, ...extra].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    state.bank = sorted.map((t, i) => ({ id: i, text: t }));
     state.active = state.hiddenOrder[0] ?? null;
   }
   state.helped = false; state.scored = false;
@@ -1766,4 +1769,5 @@ $('review').addEventListener('click', () => {
 </body>
 </html>
 
+</body></html>
 </body></html>

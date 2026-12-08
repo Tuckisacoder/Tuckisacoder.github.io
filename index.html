@@ -259,9 +259,8 @@ textarea {
       <label><input type="radio" name="style" value="1"> Hidden words: easy</label>
       <label><input type="radio" name="style" value="2"> Hidden words: medium</label>
       <label><input type="radio" name="style" value="3"> Hidden words: hard</label>
-      <label><input type="radio" name="style" value="4"> First letter shown</label>
-      <label><input type="radio" name="style" value="5"> Blank, first letter reveals word</label>
-      <label><input type="radio" name="style" value="6"> Recall from cue</label>
+      <label><input type="radio" name="style" value="4"> Blank, first letter reveals word</label>
+      <label><input type="radio" name="style" value="5"> Recall from cue</label>
     </fieldset>
     <p class="hint">Easy hides about one word in four, medium about half, hard every word. On the ladder, every line is practiced once per loop, and levels only change when a loop ends. Then each line moves on its own result: one clean recall clears a level, two clean loops in a row jump two levels, and a clearly missed line moves back. A fixed level drills one kind of practice and does not change anyone’s progress.</p>
 
@@ -360,7 +359,7 @@ const shuffle = arr => { for (let k = arr.length - 1; k > 0; k--) { const j = Ma
 const splitWord = raw => { const m = raw.match(/^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u); return { pre: m[1], core: m[2], post: m[3] }; };
 
 const SAVE_KEY = 'progressive-trainer:setup:v6';
-const PROG_KEY = 'progressive-trainer:progress:v4';
+const PROG_KEY = 'progressive-trainer:progress:v5';
 const STEPS = 2; // clean recalls needed to clear one level
 const OLD_SAMPLE = `Two households, both alike in dignity,
 In fair Verona, where we lay our scene,
@@ -459,11 +458,11 @@ them, which is disgrace to them if they bear it.
 
 [He bites his thumb.]
 
-ABRAM: Do you bite your thumb at us, sir?
+ABRAM: Do you bite your thumb at me, sir?
 
 SAMSON: I do bite my thumb, sir.
 
-ABRAM: Do you bite your thumb at us, sir?
+ABRAM: Do you bite your thumb at me, sir?
 
 SAMSON: [aside to Gregory] Is the law of our side if I
 say "Ay"?
@@ -627,280 +626,7 @@ ere he can spread his sweet leaves to the air
 or dedicate his beauty to the same.
 Could we but learn from whence his sorrows grow,
 we would as willingly give cure as know.
-
-[ACT 1, Scene 1]
-[Enter Narrator.]
-NARRATOR: Two households, both alike in dignity,
-(In fair Verona, where we lay our scene),
-From ancient grudge break to new mutiny,
-Where civil blood makes civil hands unclean.
-From forth the fatal loins of these two foes
-A pair of star-crossed lovers take their life;
-Whose misadventured piteous overthrows
-Doth with their death bury their parents' strife.
-The fearful passage of their death-marked love
-And the continuance of their parents' rage,
-Which, but their children's end, naught could remove,
-Is now the two hours' traffic of our stage;
-The which, if you with patient ears attend,
-What here shall miss, our toil shall strive to mend.
-[Narrator exits.]
-
-[Enter Sampson and Gregory, with swords and bucklers, of the house of Capulet.]
-
-SAMSON: Gregory, on my word we'll not carry coals.
-
-GREGORY: No, for then we should be colliers.
-
-SAMSON: I mean, an we be in choler, we'll draw.
-
-GREGORY: Ay, while you live, draw your neck out of
-collar.
-
-SAMSON: I strike quickly, being moved.
-
-GREGORY: But thou art not quickly moved to strike.
-
-SAMSON: A dog of the house of Montague moves me.
-
-GREGORY: To move is to stir, and to be valiant is to
-stand. Therefore if thou art moved thou runn'st
-away.
-
-SAMSON: A dog of that house shall move me to stand. I
-will take the wall of any man or maid of Montague's.
-
-GREGORY: That shows thee a weak slave, for the weakest
-goes to the wall.
-
-SAMSON: 'Tis true, and therefore women, being the
-weaker vessels, are ever thrust to the wall. Therefore
-I will push Montague's men from the wall and
-thrust his maids to the wall.
-
-GREGORY: The quarrel is between our masters and us
-their men.
-
-SAMSON: 'Tis all one. I will show myself a tyrant.
-When I have fought with the men, I will be civil
-with the maids; I will cut off their heads.
-
-GREGORY: The heads of the maids?
-
-SAMSON: Ay, the heads of the maids, or their maidenheads.
-Take it in what sense thou wilt.
-
-GREGORY: They must take it in sense that feel it.
-
-SAMSON: Me they shall feel while I am able to stand,
-and 'tis known I am a pretty piece of flesh.
-
-GREGORY: 'Tis well thou art not fish; if thou hadst, thou
-hadst been poor-john. Draw thy tool. Here comes
-of the house of Montagues.
-
-[Enter Abram.]
-
-SAMSON: My naked weapon is out. Quarrel, I will back
-thee.
-
-GREGORY: How? Turn thy back and run?
-
-SAMSON: Fear me not.
-
-GREGORY: No, marry. I fear thee!
-
-SAMSON: Let us take the law of our sides; let them
-begin.
-
-GREGORY: I will frown as I pass by, and let them take it
-as they list.
-
-SAMSON: Nay, as they dare. I will bite my thumb at
-them, which is disgrace to them if they bear it.
-
-[He bites his thumb.]
-
-ABRAM: Do you bite your thumb at us, sir?
-
-SAMSON: I do bite my thumb, sir.
-
-ABRAM: Do you bite your thumb at us, sir?
-
-SAMSON: [aside to Gregory] Is the law of our side if I
-say "Ay"?
-
-GREGORY: [aside to Sampson] No.
-
-SAMSON: No, sir, I do not bite my thumb at you, sir,
-but I bite my thumb, sir.
-
-GREGORY: Do you quarrel, sir?
-
-ABRAM: Quarrel, sir? No, sir.
-
-SAMSON: But if you do, sir, I am for you. I serve as
-good a man as you.
-
-ABRAM: No better.
-
-SAMSON: Well, sir.
-
-[Enter Benvolio.]
-
-GREGORY: [aside to Sampson] Say "better"; here comes
-one of my master's kinsmen.
-
-SAMSON: Yes, better, sir.
-
-ABRAM: You lie.
-
-SAMSON: Draw if you be men.—Gregory, remember
-thy washing blow.
-
-[They fight.]
-
-BENVOLIO: [Drawing his sword.] Part, fools!
-Put up your swords. You know not what you do.
-
-[The fighters stop fighting.]
-
-[MOVE TYBALT: Enter, drawing his sword.]
-
-TYBALT: What, art thou drawn among these heartless hinds?
-Turn thee, Benvolio; look upon thy death.
-
-BENVOLIO: I do but keep the peace. Put up thy sword,
-or manage it to part these men with me.
-
-TYBALT: What, drawn and talk of peace? I hate the word
-as I hate hell, all Montagues, and thee.
-Have at thee, coward!
-
-[MOVE TYBALT: They fight.]
-
-[Enter three or four Citizens with clubs or partisans.]
-
-CITIZENS OF THE WATCH: Clubs, bills, and partisans! Strike! Beat them down!
-Down with the Capulets! Down with the Montagues!
-
-[Enter old Capulet in his gown, and his Wife.]
-
-CAPULET: What noise is this? Give me my long sword, ho!
-
-LADY CAPULET: A crutch, a crutch! Why call you for a
-sword?
-
-[Enter old Montague and his Wife.]
-
-CAPULET: My sword, I say. Old Montague is come
-and flourishes his blade in spite of me.
-
-MONTAGUE: Thou villain Capulet!—Hold me not; let me go.
-
-LADY MONTAGUE: Thou shalt not stir one foot to seek a foe.
-
-[Enter Prince Escalus with his train.]
-
-THE PRINCE: Rebellious subjects, enemies to peace,
-profaners of this neighbor-stainèd steel—
-Will they not hear?—What ho! You men, you beasts,
-that quench the fire of your pernicious rage
-with purple fountains issuing from your veins:
-on pain of torture, from those bloody hands
-throw your mistempered weapons to the ground,
-and hear the sentence of your movèd prince.
-Three civil brawls bred of an airy word
-by thee, old Capulet, and Montague,
-have thrice disturbed the quiet of our streets
-and made Verona's ancient citizens
-cast by their grave-beseeming ornaments
-to wield old partisans in hands as old,
-cankered with peace, to part your cankered hate.
-If ever you disturb our streets again,
-your lives shall pay the forfeit of the peace.
-For this time all the rest depart away.
-You, Capulet, shall go along with me,
-and, Montague, come you this afternoon
-to know our farther pleasure in this case,
-to old Free-town, our common judgment-place.
-Once more, on pain of death, all men depart.
-
-[All but Montague, Lady Montague, and Benvolio exit.]
-
-MONTAGUE: Who set this ancient quarrel new abroach?
-Speak, nephew, were you by when it began?
-
-BENVOLIO: Here were the servants of your adversary,
-and yours, close fighting ere I did approach.
-I drew to part them. In the instant came
-the fiery Tybalt with his sword prepared,
-which, as he breathed defiance to my ears,
-he swung about his head and cut the winds,
-who, nothing hurt withal, hissed him in scorn.
-While we were interchanging thrusts and blows
-came more and more and fought on part and part,
-till the Prince came, who parted either part.
-
-LADY MONTAGUE: O, where is Romeo? Saw you him today?
-Right glad I am he was not at this fray.
-
-BENVOLIO: Madam, an hour before the worshiped sun
-peered forth the golden window of the east,
-a troubled mind drove me to walk abroad,
-where underneath the grove of sycamore
-that westward rooteth from this city side,
-so early walking did I see your son.
-Towards him I made, but he was 'ware of me
-and stole into the covert of the wood.
-I, measuring his affections by my own
-(which then most sought where most might not be
-found,
-being one too many by my weary self),
-pursued my humor, not pursuing his,
-and gladly shunned who gladly fled from me.
-
-MONTAGUE: Many a morning hath he there been seen,
-with tears augmenting the fresh morning's dew,
-adding to clouds more clouds with his deep sighs.
-But all so soon as the all-cheering sun
-should in the farthest east begin to draw
-the shady curtains from Aurora's bed,
-away from light steals home my heavy son
-and private in his chamber pens himself,
-shuts up his windows, locks fair daylight out,
-and makes himself an artificial night.
-Black and portentous must this humor prove,
-unless good counsel may the cause remove.
-
-BENVOLIO: My noble uncle, do you know the cause?
-
-MONTAGUE: I neither know it nor can learn of him.
-
-BENVOLIO: Have you importuned him by any means?
-
-MONTAGUE: Both by myself and many other friends.
-But he, his own affections' counselor,
-is to himself—I will not say how true,
-but to himself so secret and so close,
-so far from sounding and discovery,
-as is the bud bit with an envious worm
-ere he can spread his sweet leaves to the air
-or dedicate his beauty to the same.
-Could we but learn from whence his sorrows grow,
-we would as willingly give cure as know.
-
-[MOVE ROMEO: Enter.]
-
-BENVOLIO: See where he comes. So please you, step aside.
-I'll know his grievance or be much denied.
-
-MONTAGUE: I would thou wert so happy by thy stay
-to hear true shrift.—Come, madam, let's away.
-
-[Montague and Lady Montague exit.]
-
-[MOVE ROMEO: They exit.]`;
+`;
 
 // Practice levels, easiest first. Progress 0..6 is active; LEARNED means the ladder is finished.
 //   mode 'read': the text is shown whole
@@ -913,7 +639,6 @@ const LEVELS = [
   { name: 'Hidden words: easy (about 1 in 4)', mode: 'blank', perLine: 'mix', choice: true },
   { name: 'Hidden words: medium (about half)', mode: 'blank', perLine: 'half', choice: true },
   { name: 'Hidden words: hard (every word)', mode: 'blank', perLine: 'all', choice: true },
-  { name: 'First letter shown', mode: 'blank', perLine: 'all', lead: true },
   { name: 'Blank, first letter reveals word', mode: 'blank', perLine: 'all', initial: true },
   { name: 'Recall from cue', mode: 'free' }
 ];
@@ -926,7 +651,19 @@ const store = {
 };
 
 let progress = store.get(PROG_KEY, null);
-if (!progress) { // carry over level-based progress from the old version
+if (!progress) { // carry over progress from v4, dropping the removed "First letter shown" level
+  const v4 = store.get('progressive-trainer:progress:v4', null);
+  if (v4) {
+    progress = {};
+    Object.keys(v4).forEach(id => {
+      const o = { ...v4[id] };
+      if (o.pts >= 5 * STEPS) o.pts -= STEPS;
+      if (o.pts >= LEVELS.length * STEPS) { o.learned = true; o.pts = CYCLE_BACK; }
+      progress[id] = o;
+    });
+  }
+}
+if (!progress) { // carry over level-based progress from the oldest version
   progress = {};
   const old = store.get('progressive-trainer:progress:v3', {});
   Object.keys(old).forEach(id => { progress[id] = { pts: (old[id].level || 0) * STEPS, seen: 0, passes: old[id].passes || 0, misses: old[id].misses || 0 }; });
@@ -1215,14 +952,22 @@ function show(view) {
 const LOOP_KEY = 'progressive-trainer:loop:v1';
 let loop = store.get(LOOP_KEY, { done: [] });
 const saveLoop = () => store.set(LOOP_KEY, loop);
-const loopPending = () => state.chunks.filter(c => prog(c.id).pts < MAX() && !loop.done.includes(c.id));
+// Learned passages are never removed. Clearing the top level marks the passage learned and drops it back to the
+// single-letter typing level (Blank, first letter reveals word), where it stays in the loop.
+const CYCLE_BACK = 4 * STEPS;
+function settle(p) {
+  if (p.pts >= MAX()) { p.learned = true; p.pts = CYCLE_BACK; }
+  p.pts = Math.max(0, p.pts);
+}
+const loopPending = () => state.chunks.filter(c => !loop.done.includes(c.id));
 const loopComplete = () => !fixed() && loop.done.length > 0 && loopPending().length === 0;
 function endLoop() {
   const r = { up: 0, down: 0, hold: 0 };
   state.chunks.forEach(c => {
     if (!loop.done.includes(c.id)) return;
     const p = prog(c.id), d = p.pending || 0;
-    p.pts = Math.max(0, Math.min(MAX(), p.pts + d));
+    p.pts = p.pts + d;
+    settle(p);
     p.pending = 0;
     if (d > 0) r.up++; else if (d < 0) r.down++; else r.hold++;
   });
@@ -1430,6 +1175,7 @@ function fb(verdict, tone, extra = '') {
 }
 
 function check() {
+  if (state.phase !== 'attempt') return;
   const cfg = LEVELS[state.lvl];
   let pass;
   if (cfg.mode === 'free') {
@@ -1445,6 +1191,7 @@ function check() {
     const choice = isChoice(cfg);
     const total = state.hiddenOrder.length;
     let right = 0;
+    const missedWords = [];
     state.hiddenOrder.forEach(k => {
       const slot = $('line').querySelector(`[data-slot="${k}"]`);
       const core = state.tokens[k].core;
@@ -1460,11 +1207,12 @@ function check() {
       }
       slot.classList.toggle('right', ok);
       slot.classList.toggle('wrong', !ok);
-      if (ok) right++;
+      if (ok) right++; else missedWords.push(core);
     });
     state.ratio = total ? right / total : 1;
     pass = right === total;
-    fb(`${right} of ${total} blanks right. ${pass ? 'Clean recall.' : 'Corrections are shown in red.'}`, pass ? 'good' : 'bad');
+    fb(`${right} of ${total} blanks right. ${pass ? 'Clean recall.' : 'Corrections are shown in red.'}`, pass ? 'good' : 'bad',
+       !pass && missedWords.length ? `<p class="target">Missed: ${missedWords.map(esc).join(', ')}</p>` : '');
   }
   if (pass && state.helped) fb('Recalled, but you peeked. The bar stays where it is.', 'note');
   state.result = pass ? 'pass' : 'fail';
@@ -1478,7 +1226,8 @@ function check() {
   else applyResult(0, 'Nearly there: the bar holds. Try again.');
   if (state.bank.length) renderGaps();
   setButtons();
-  (pass ? $('next') : $('retry')).focus();
+  if (pass) $('next').focus();
+  else ($('line').querySelector('.blank.wrong input') || $('retry')).focus();
 }
 
 function retry() {
@@ -1641,10 +1390,12 @@ $('next').addEventListener('click', next);
 $('line').addEventListener('keydown', e => {
   if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
   e.preventDefault();
-  if (e.ctrlKey || e.metaKey) return check();
   const inputs = [...$('line').querySelectorAll('input')];
   const idx = inputs.indexOf(e.target);
-  if (idx >= 0 && idx < inputs.length - 1) inputs[idx + 1].focus();
+  const nextOpen = inputs.slice(idx + 1).find(i => !i.closest('.blank').classList.contains('assist'));
+  if (state.phase !== 'attempt') { if (nextOpen) nextOpen.focus(); return; }
+  if (e.ctrlKey || e.metaKey) return check();
+  if (nextOpen) nextOpen.focus();
   else check();
 });
 $('free').addEventListener('keydown', e => {
@@ -1764,9 +1515,9 @@ $('runPrompt').addEventListener('click', e => {
 
 function showSummary() {
   const counts = Array(LEARNED + 1).fill(0);
-  state.chunks.forEach(c => counts[prog(c.id).pts >= MAX() ? LEARNED : lvlOfPts(prog(c.id).pts)]++);
+  state.chunks.forEach(c => counts[lvlOfPts(prog(c.id).pts)]++);
   const total = state.chunks.length;
-  const learned = counts[LEARNED];
+  const learned = state.chunks.filter(c => prog(c.id).learned).length;
   const max = Math.max(1, ...counts);
   const row = (label, n, cls = '') =>
     `<div class="stat ${cls}"><span class="stat-label">${esc(label)}</span><span class="stat-count">${n}</span>` +
@@ -1775,7 +1526,7 @@ function showSummary() {
     row('Learned', learned, 'learned');
   $('sumLead').textContent = `${learned} of ${total} ${state.mode === 'script' ? (state.split === 'sentence' ? 'sentences' : 'monologues') : 'passages'} learned.`;
   $('continue').hidden = !(pickNext() || loopComplete());
-  $('review').hidden = learned === 0 || fixed();
+  $('review').hidden = true; // learned passages stay in the ladder, so there is nothing to pull out
   $('jumpBlock').hidden = fixed();
   $('jumpMsg').textContent = '';
   show('summary');
@@ -1804,6 +1555,7 @@ $('review').addEventListener('click', () => {
   $('source').value = (saved.source && saved.source.trim() !== OLD_SAMPLE.trim()) ? saved.source : SAMPLE;
   state.roles = Array.isArray(saved.roles) ? saved.roles : [];
   state.style = saved.style === undefined || saved.style === 'ladder' ? 'ladder' : Number(saved.style);
+  if (typeof state.style === 'number' && state.style >= 5) state.style -= 1;
   state.answerMode = saved.answer === 'type' ? 'type' : 'choice';
   state.split = saved.split === 'sentence' ? 'sentence' : 'monologue';
   document.querySelectorAll('input[name="split"]').forEach(r => { r.checked = r.value === state.split; });

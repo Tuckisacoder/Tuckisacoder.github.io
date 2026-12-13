@@ -245,7 +245,7 @@ textarea {
     <h2 id="setupTitle" hidden>Setup</h2>
     <label class="label" for="source">Script or text</label>
     <textarea id="source" rows="10" spellcheck="false"></textarea>
-    <p class="hint">Use NAME: line for speeches, with each verse line on its own line. [brackets] are stage directions. [MOVE NAME: action] marks a movement you perform. Any other text becomes passages to practise.</p>
+    <p class="hint">Paste any text. For Bible verses or poems, put one verse per line and choose Whole lines. For prose, choose Sentences. For a script, use NAME: line for speeches, with [brackets] for stage directions and [MOVE NAME: action] for your movements.</p>
 
     <div id="speakers" hidden>
       <span class="label">I play (choose all your roles)</span>
@@ -271,8 +271,8 @@ textarea {
     </fieldset>
 
     <fieldset class="seg">
-      <legend class="label">Train my speeches as</legend>
-      <label><input type="radio" name="split" value="monologue"> Whole monologues</label>
+      <legend class="label">Train as</legend>
+      <label><input type="radio" name="split" value="monologue"> Whole lines (verses or monologues)</label>
       <label><input type="radio" name="split" value="sentence"> Sentences</label>
     </fieldset>
 
@@ -365,268 +365,15 @@ const OLD_SAMPLE = `Two households, both alike in dignity,
 In fair Verona, where we lay our scene,
 From ancient grudge break to new mutiny,
 Where civil blood makes civil hands unclean.`;
-const SAMPLE = `[ACT 1, Scene 1]
-[Enter Narrator.]
-NARRATOR: Two households, both alike in dignity,
-(In fair Verona, where we lay our scene),
-From ancient grudge break to new mutiny,
-Where civil blood makes civil hands unclean.
-From forth the fatal loins of these two foes
-A pair of star-crossed lovers take their life;
-Whose misadventured piteous overthrows
-Doth with their death bury their parents' strife.
-The fearful passage of their death-marked love
-And the continuance of their parents' rage,
-Which, but their children's end, naught could remove,
-Is now the two hours' traffic of our stage;
-The which, if you with patient ears attend,
-What here shall miss, our toil shall strive to mend.
-[Narrator exits.]
-
-[Enter Sampson and Gregory, with swords and bucklers, of the house of Capulet.]
-
-SAMSON: Gregory, on my word we'll not carry coals.
-
-GREGORY: No, for then we should be colliers.
-
-SAMSON: I mean, an we be in choler, we'll draw.
-
-GREGORY: Ay, while you live, draw your neck out of
-collar.
-
-SAMSON: I strike quickly, being moved.
-
-GREGORY: But thou art not quickly moved to strike.
-
-SAMSON: A dog of the house of Montague moves me.
-
-GREGORY: To move is to stir, and to be valiant is to
-stand. Therefore if thou art moved thou runn'st
-away.
-
-SAMSON: A dog of that house shall move me to stand. I
-will take the wall of any man or maid of Montague's.
-
-GREGORY: That shows thee a weak slave, for the weakest
-goes to the wall.
-
-SAMSON: 'Tis true, and therefore women, being the
-weaker vessels, are ever thrust to the wall. Therefore
-I will push Montague's men from the wall and
-thrust his maids to the wall.
-
-GREGORY: The quarrel is between our masters and us
-their men.
-
-SAMSON: 'Tis all one. I will show myself a tyrant.
-When I have fought with the men, I will be civil
-with the maids; I will cut off their heads.
-
-GREGORY: The heads of the maids?
-
-SAMSON: Ay, the heads of the maids, or their maidenheads.
-Take it in what sense thou wilt.
-
-GREGORY: They must take it in sense that feel it.
-
-SAMSON: Me they shall feel while I am able to stand,
-and 'tis known I am a pretty piece of flesh.
-
-GREGORY: 'Tis well thou art not fish; if thou hadst, thou
-hadst been poor-john. Draw thy tool. Here comes
-of the house of Montagues.
-
-[Enter Abram.]
-
-SAMSON: My naked weapon is out. Quarrel, I will back
-thee.
-
-GREGORY: How? Turn thy back and run?
-
-SAMSON: Fear me not.
-
-GREGORY: No, marry. I fear thee!
-
-SAMSON: Let us take the law of our sides; let them
-begin.
-
-GREGORY: I will frown as I pass by, and let them take it
-as they list.
-
-SAMSON: Nay, as they dare. I will bite my thumb at
-them, which is disgrace to them if they bear it.
-
-[He bites his thumb.]
-
-ABRAM: Do you bite your thumb at me, sir?
-
-SAMSON: I do bite my thumb, sir.
-
-ABRAM: Do you bite your thumb at me, sir?
-
-SAMSON: [aside to Gregory] Is the law of our side if I
-say "Ay"?
-
-GREGORY: [aside to Sampson] No.
-
-SAMSON: No, sir, I do not bite my thumb at you, sir,
-but I bite my thumb, sir.
-
-GREGORY: Do you quarrel, sir?
-
-ABRAM: Quarrel, sir? No, sir.
-
-SAMSON: But if you do, sir, I am for you. I serve as
-good a man as you.
-
-ABRAM: No better.
-
-SAMSON: Well, sir.
-
-[Enter Benvolio.]
-
-GREGORY: [aside to Sampson] Say "better"; here comes
-one of my master's kinsmen.
-
-SAMSON: Yes, better, sir.
-
-ABRAM: You lie.
-
-SAMSON: Draw if you be men.—Gregory, remember
-thy washing blow.
-
-[They fight.]
-
-BENVOLIO: [Drawing his sword.] Part, fools!
-Put up your swords. You know not what you do.
-
-[The fighters stop fighting.]
-
-[MOVE TYBALT: Enter, drawing his sword.]
-
-TYBALT: What, art thou drawn among these heartless hinds?
-Turn thee, Benvolio; look upon thy death.
-
-BENVOLIO: I do but keep the peace. Put up thy sword,
-or manage it to part these men with me.
-
-TYBALT: What, drawn and talk of peace? I hate the word
-as I hate hell, all Montagues, and thee.
-Have at thee, coward!
-
-[MOVE TYBALT: They fight.]
-
-[Enter three or four Citizens with clubs or partisans.]
-
-CITIZENS OF THE WATCH: Clubs, bills, and partisans! Strike! Beat them down!
-Down with the Capulets! Down with the Montagues!
-
-[Enter old Capulet in his gown, and his Wife.]
-
-CAPULET: What noise is this? Give me my long sword, ho!
-
-LADY CAPULET: A crutch, a crutch! Why call you for a
-sword?
-
-[Enter old Montague and his Wife.]
-
-CAPULET: My sword, I say. Old Montague is come
-and flourishes his blade in spite of me.
-
-MONTAGUE: Thou villain Capulet!—Hold me not; let me go.
-
-LADY MONTAGUE: Thou shalt not stir one foot to seek a foe.
-
-[Enter Prince Escalus with his train.]
-
-THE PRINCE: Rebellious subjects, enemies to peace,
-profaners of this neighbor-stainèd steel—
-Will they not hear?—What ho! You men, you beasts,
-that quench the fire of your pernicious rage
-with purple fountains issuing from your veins:
-on pain of torture, from those bloody hands
-throw your mistempered weapons to the ground,
-and hear the sentence of your movèd prince.
-Three civil brawls bred of an airy word
-by thee, old Capulet, and Montague,
-have thrice disturbed the quiet of our streets
-and made Verona's ancient citizens
-cast by their grave-beseeming ornaments
-to wield old partisans in hands as old,
-cankered with peace, to part your cankered hate.
-If ever you disturb our streets again,
-your lives shall pay the forfeit of the peace.
-For this time all the rest depart away.
-You, Capulet, shall go along with me,
-and, Montague, come you this afternoon
-to know our farther pleasure in this case,
-to old Free-town, our common judgment-place.
-Once more, on pain of death, all men depart.
-
-[All but Montague, Lady Montague, and Benvolio exit.]
-
-MONTAGUE: Who set this ancient quarrel new abroach?
-Speak, nephew, were you by when it began?
-
-BENVOLIO: Here were the servants of your adversary,
-and yours, close fighting ere I did approach.
-I drew to part them. In the instant came
-the fiery Tybalt with his sword prepared,
-which, as he breathed defiance to my ears,
-he swung about his head and cut the winds,
-who, nothing hurt withal, hissed him in scorn.
-While we were interchanging thrusts and blows
-came more and more and fought on part and part,
-till the Prince came, who parted either part.
-
-LADY MONTAGUE: O, where is Romeo? Saw you him today?
-Right glad I am he was not at this fray.
-
-BENVOLIO: Madam, an hour before the worshiped sun
-peered forth the golden window of the east,
-a troubled mind drove me to walk abroad,
-where underneath the grove of sycamore
-that westward rooteth from this city side,
-so early walking did I see your son.
-Towards him I made, but he was 'ware of me
-and stole into the covert of the wood.
-I, measuring his affections by my own
-(which then most sought where most might not be
-found,
-being one too many by my weary self),
-pursued my humor, not pursuing his,
-and gladly shunned who gladly fled from me.
-
-MONTAGUE: Many a morning hath he there been seen,
-with tears augmenting the fresh morning's dew,
-adding to clouds more clouds with his deep sighs.
-But all so soon as the all-cheering sun
-should in the farthest east begin to draw
-the shady curtains from Aurora's bed,
-away from light steals home my heavy son
-and private in his chamber pens himself,
-shuts up his windows, locks fair daylight out,
-and makes himself an artificial night.
-Black and portentous must this humor prove,
-unless good counsel may the cause remove.
-
-BENVOLIO: My noble uncle, do you know the cause?
-
-MONTAGUE: I neither know it nor can learn of him.
-
-BENVOLIO: Have you importuned him by any means?
-
-MONTAGUE: Both by myself and many other friends.
-But he, his own affections' counselor,
-is to himself—I will not say how true,
-but to himself so secret and so close,
-so far from sounding and discovery,
-as is the bud bit with an envious worm
-ere he can spread his sweet leaves to the air
-or dedicate his beauty to the same.
-Could we but learn from whence his sorrows grow,
-we would as willingly give cure as know.
-`;
+const SAMPLE = `9 If you declare with your mouth, &quot;Jesus is Lord,&quot; and believe in your heart that God raised him from the dead, you will be saved.
+10 For it is with your heart that you believe and are justified, and it is with your mouth that you profess your faith and are saved.
+11 As Scripture says, &quot;Anyone who believes in him will never be put to shame.&quot;
+12 For there is no difference between Jew and Gentile—the same Lord is Lord of all and richly blesses all who call on him, 
+13 for, &quot;Everyone who calls on the name of the Lord will be saved.&quot;
+14 How, then, can they call on the one they have not believed in? And how can they believe in the one of whom they have not heard? And how can they hear without someone preaching to them? 
+15 And how can anyone preach unless they are sent? As it is written: &quot;How beautiful are the feet of those who bring good news!&quot;
+16 But not all the Israelites accepted the good news. For Isaiah says, &quot;Lord, who has believed our message?&quot;
+17 Consequently, faith comes from hearing the message, and the message is heard through the word about Christ.`;
 
 // Practice levels, easiest first. Progress 0..6 is active; LEARNED means the ladder is finished.
 //   mode 'read': the text is shown whole
@@ -766,12 +513,20 @@ function buildChunks() {
     return out;
   }
   const out = [];
-  $('source').value.split(/\n+/).forEach(line => {
-    line.trim().split(/(?<=[.!?])\s+/).forEach(s => {
-      const t = s.trim();
+  if (state.split === 'monologue') {
+    // Each line is one passage: put one verse (or one paragraph) per line.
+    $('source').value.split(/\n+/).forEach(line => {
+      const t = line.trim();
       if (t) out.push({ id: hash(t), text: t, lines: [t], cue: null, cueSpeaker: null });
     });
-  });
+  } else {
+    $('source').value.split(/\n+/).forEach(line => {
+      line.trim().split(/(?<=[.!?])\s+/).forEach(s => {
+        const t = s.trim();
+        if (t) out.push({ id: hash(t), text: t, lines: [t], cue: null, cueSpeaker: null });
+      });
+    });
+  }
   return out.slice(0, 300);
 }
 

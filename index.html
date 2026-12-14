@@ -352,7 +352,7 @@ textarea {
 
 <script>
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '"', "'": '&#39;' }[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = w => w.replace(/[‘’]/g, "'").toLowerCase().replace(/[^\p{L}\p{N}']/gu, '').replace(/^'+|'+$/g, '');
 const hash = s => { let h = 5381; for (const ch of s) h = (((h << 5) + h) + ch.codePointAt(0)) | 0; return (h >>> 0).toString(36); };
 const shuffle = arr => { for (let k = arr.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [arr[k], arr[j]] = [arr[j], arr[k]]; } return arr; };
@@ -365,15 +365,16 @@ const OLD_SAMPLE = `Two households, both alike in dignity,
 In fair Verona, where we lay our scene,
 From ancient grudge break to new mutiny,
 Where civil blood makes civil hands unclean.`;
-const SAMPLE = `9 If you declare with your mouth, "Jesus is Lord," and believe in your heart that God raised him from the dead, you will be saved.
-10 For it is with your heart that you believe and are justified, and it is with your mouth that you profess your faith and are saved.
-11 As Scripture says, "Anyone who believes in him will never be put to shame."
+const SAMPLE = `9 If you declare with your mouth, “Jesus is Lord,” and believe in your heart that God raised him from the dead, you will be saved.
+10 For it is with your heart that you believe and are justified, and it is with your mouth that you profess your faith and are saved. 
+11 As Scripture says, “Anyone who believes in him will never be put to shame.” 
 12 For there is no difference between Jew and Gentile—the same Lord is Lord of all and richly blesses all who call on him, 
-13 for, "Everyone who calls on the name of the Lord will be saved."
+13 for, “Everyone who calls on the name of the Lord will be saved.”
 14 How, then, can they call on the one they have not believed in? And how can they believe in the one of whom they have not heard? And how can they hear without someone preaching to them? 
-15 And how can anyone preach unless they are sent? As it is written: "How beautiful are the feet of those who bring good news!"
-16 But not all the Israelites accepted the good news. For Isaiah says, "Lord, who has believed our message?"
-17 Consequently, faith comes from hearing the message, and the message is heard through the word about Christ.`;
+15 And how can anyone preach unless they are sent? As it is written: “How beautiful are the feet of those who bring good news!”
+16 But not all the Israelites accepted the good news. For Isaiah says, “Lord, who has believed our message?” 
+17 Consequently, faith comes from hearing the message, and the message is heard through the word about Christ.
+`;
 
 // Practice levels, easiest first. Progress 0..6 is active; LEARNED means the ladder is finished.
 //   mode 'read': the text is shown whole
